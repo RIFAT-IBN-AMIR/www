@@ -41,28 +41,37 @@
                 <td class="no">0</td>
                 <td class="num">500</td>
                 <td class="num">10</td>
-                <td class="btn"><button onclick="multiply(0);">料金の合計</button></td>
+                <td class="btn"><button onclick="multiply_0();">料金の合計</button></td>
             </tr>
             <tr>
                 <td class="no">1</td>
                 <td class="num">980</td>
                 <td class="num">16</td>
-                <td class="btn"><button onclick="multiply(1);">料金の合計</button></td>
+                <td class="btn"><button onclick="multiply_1();">料金の合計</button></td>
             </tr>
             <tr>
                 <td class="no">2</td>
                 <td class="num">1200</td>
                 <td class="num">8</td>
-                <td class="btn"><button onclick="multiply(2);">料金の合計</button></td>
+                <td class="btn"><button onclick="multiply_2();">料金の合計</button></td>
             </tr>
         </table>
         <script>
             let a=[500,980,1200];
             let b=[10,16,8];
-            function multiply(i){
-                let anser=a[i]*b[i];
-                alert('料金'+anser+'円です');
+            function multiply_0(){
+                let anser=a[0]*b[0];
+                alert(anser);
             }
+            function multiply_1(){
+                let anser=a[1]*b[1];
+                alert(anser);
+            }
+            function multiply_2(){
+                let anser=a[2]*b[2];
+                alert(anser);
+            }
+
         </script>
     </body>
     

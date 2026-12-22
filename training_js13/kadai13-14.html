@@ -46,6 +46,12 @@
                 font-size:16px;
                 padding:8px;
                 max-width:100%;
+                border-radius:10px;
+                border:1px solid #f1c607;
+            }
+            select:focus,input:focus{
+                outline:none;
+                border:2px solid #a9782f;
             }
             input{
                 width:70px;
@@ -81,7 +87,7 @@
             .pay{
                 font-size:21px;
                 font-weight:bold;
-                border-top:1px solid #999;
+                border-top:3px solid #999;
                 padding-top:10px;
             }
             .error{
@@ -190,6 +196,7 @@
                 counts[i]-=1;
                 showMesage(names[i]+'を1個取り消しました。','');
                 show();
+                document.getElementById('item').focus();
             }
             function showMesage(text,type){
                 let mesage=document.getElementById('message');

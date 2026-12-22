@@ -31,6 +31,16 @@
             label{
                 display:inline-block;
                 margin-right:8px;
+                display:flex;
+                flex-direction:column;
+                gap:6px;
+                max-width:100%;
+            }
+            .row{
+                display:flex;
+                flex-wrap:wrap;
+                align-items:flex-start;
+                gap:8px;
             }
             select,input,button{
                 font-size:16px;
@@ -87,7 +97,8 @@
 
             <section>
                 <h2>注文する</h2>
-                <label>商品
+                <div class="row">
+                <label>商品<br>
                     <select id="item">
                         <option value="0">フルーツワッフル（600円・割引対象）</option>
                         <option value="1">レモンソーダ（300円・割引対象）</option>
@@ -98,6 +109,8 @@
                     <input type="number" id="count" value="1" min="1" max="99">
                 </label>
                 <button id="btn" onclick="addOrder()">注文に追加</button>
+                </div>
+            
             </section>
 
             <section>

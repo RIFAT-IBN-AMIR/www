@@ -5,7 +5,78 @@
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title> しろくま喫茶注文・お会計</title>
         <style>
+            body{
+                margin:0;
+                background:#faf6ee;
+                color:#222b35;
+                font-family:sans-serif;
+            }
+            main{
+                max-width:735px;
+                margin:0 auto;
+                padding:16px;
 
+            }
+            section{
+                background:#fff;
+                border:1px solid #e5dccb;
+                border-radius:10px;
+                padding:16px;
+                margin-bottom:20px;
+            }
+            h2{
+                font-size:20px;
+                margin:0 0 14px;
+            }
+            label{
+                display:inline-block;
+                margin-right:8px;
+            }
+            select,input,button{
+                font-size:16px;
+                padding:8px;
+                max-width:100%;
+            }
+            input{
+                width:70px;
+            }
+            #addButton{
+                background:#1f4b52;
+                color:#fff;
+                border:0;
+                border-radius: 5px;
+                padding:10px 14px;
+            }
+            .wrap{
+                overflow-x:auto;
+            }
+            table{
+                width:100%;
+                border-collapse:collapse;
+                white-space:nowrap;
+            }
+            th,td{
+                text-align:left;
+                padding:8px;
+                border-bottom:1px solid #ddd;
+            }
+            th{
+                background:#faf6ee;
+            }
+            .total{
+                display:flex;
+                justify-content:space-between;
+                margin:10px 0;
+            }
+            .pay{
+                font-size:21px;
+                font-weight:bold;
+                border-top:1px solid #999;
+                padding-top:10px;
+            }
+            .error{
+                color:#a02020;
+            }
         </style>
 
     </head>
@@ -27,7 +98,6 @@
                     <input type="number" id="count" value="1" min="1" max="99">
                 </label>
                 <button id="btn" onclick="addOrder()">注文に追加</button>
-                <!-- <p>１～９９入力してください</p> -->
             </section>
 
             <section>
@@ -109,14 +179,34 @@
             }
             function showMesage(text,type){
                 let mesage=document.getElementById('mesage');
-                mesage
+                mesage.textContent=text;
+                mesage.className=type;
             }
+            function yen(value){
+                return value.toLocalestring('ja-JP')+'円';
+            }
+            function show(){
+                let rows='';
+                for(let i=0;i<namee.length;i++){
+                    if(counts[i]>0){
+                        rows+='<tr><td>'+names[i]+'</td><td>'+yen(prices[i])+'</td><td>'+counts[i]+'</td><td><button onclick="removeOne('+i+')">1個取り消す</button></td></tr>';
+                    }
+                }
+                if(rows===''){
+                    rows='<tr><td colspan="5">注文はまだありません。</td></tr>';
+                }
+                document.getElementById('list'.innerHTML=rows);
+
+                let targetTotal=getTargetTotal();
+                let subTotal=getSubtotal();
+                let discount=getDiscount(targetTotal);
+                document.getElementById('target').textContent=yen(targetTotal);
+                document.getElementById('subtotal').textContent=yen(subtotal);
+                document.getElementById('discount').textContent=yen(discount);
+                document.getElementById('payment').textContent=yen(subtotal-discount);
+            }
+
+            show();
         </script>
-
-
-
-
-
-
     </body>
 </html>

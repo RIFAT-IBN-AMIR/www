@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="js">
+<html lang="ja">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -98,7 +98,7 @@
             <section>
                 <h2>注文する</h2>
                 <div class="row">
-                <label>商品<br>
+                <label>商品
                     <select id="item">
                         <option value="0">フルーツワッフル（600円・割引対象）</option>
                         <option value="1">レモンソーダ（300円・割引対象）</option>
@@ -110,6 +110,7 @@
                 </label>
                 <button id="btn" onclick="addOrder()">注文に追加</button>
                 </div>
+                <p id="message"></p>
             
             </section>
 
@@ -135,12 +136,12 @@
                 <h2>お会計</h2>
                 <p class="total">割引対象小計<span id="target"></span></p>
                 <p class="total">注文小計<span id="subtotal"></span></p>
-                <p class="total">値引き額><span id="discount"></span></p>
-                <p class="total pay">支払額><span id="payment"></span></p>
+                <p class="total">値引き額<span id="discount"></span></p>
+                <p class="total pay">支払額<span id="payment"></span></p>
             </section>
         </main>
         <script>
-            let names=['フルーツ','レモンソーダ','しろくまコースター'];
+            let names=['フルーツワッフル','レモンソーダ','しろくまコースター'];
             let prices=[600,300,400];
             let targets=[true,true,false];
             let counts=[0,0,0];
@@ -186,32 +187,33 @@
                 show();
             }
             function removeOne(i){
-                counts[i]--;
-                showMesage(names[i]+'を1個取り消すしました。','');
+                counts[i]-=1;
+                showMesage(names[i]+'を1個取り消しました。','');
                 show();
             }
             function showMesage(text,type){
-                let mesage=document.getElementById('mesage');
+                let mesage=document.getElementById('message');
                 mesage.textContent=text;
                 mesage.className=type;
             }
             function yen(value){
-                return value.toLocalestring('ja-JP')+'円';
+                return value.toLocaleString('ja-JP')+'円';
             }
             function show(){
                 let rows='';
-                for(let i=0;i<namee.length;i++){
+                for(let i=0;i<names.length;i++){
                     if(counts[i]>0){
-                        rows+='<tr><td>'+names[i]+'</td><td>'+yen(prices[i])+'</td><td>'+counts[i]+'</td><td><button onclick="removeOne('+i+')">1個取り消す</button></td></tr>';
+                        rows+='<tr><td>'+names[i]+'</td><td>'+yen(prices[i])+
+                            '</td><td>'+counts[i]+'</td><td>'+yen(prices[i]*counts[i])+'</td><td><button onclick="removeOne('+i+')">1個取り消す</button></td></tr>';
                     }
                 }
                 if(rows===''){
                     rows='<tr><td colspan="5">注文はまだありません。</td></tr>';
                 }
-                document.getElementById('list'.innerHTML=rows);
+                document.getElementById('list').innerHTML=rows;
 
                 let targetTotal=getTargetTotal();
-                let subTotal=getSubtotal();
+                let subtotal=getSubtotal();
                 let discount=getDiscount(targetTotal);
                 document.getElementById('target').textContent=yen(targetTotal);
                 document.getElementById('subtotal').textContent=yen(subtotal);

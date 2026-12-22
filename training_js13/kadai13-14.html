@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title> しろまく喫茶注文・お会計</title>
+        <title> しろくま喫茶注文・お会計</title>
         <style>
 
         </style>
@@ -11,9 +11,107 @@
     </head>
     <body>
         <main>
-            <h1>しろまく喫茶の注文・お会計</h1>
-            <p>割引対象の商品の合計が1,500円以上になると、お会計から200円引きになります。
+            <h1>しろくま喫茶の注文・お会計</h1>
+            <p>割引対象の商品の合計が1,500円以上になると、お会計から200円引きになります。</p>
+
+            <section>
+                <h2>注文する</h2>
+                <label>商品
+                    <select id="item">
+                        <option value="0">フルーツワッフル（600円・割引対象）</option>
+                        <option value="1">レモンソーダ（300円・割引対象）</option>
+                        <option value="2">しろくまコースター（400円・割引対象外）</option>
+                    </select>
+                </label>
+                <label>数量
+                    <input type="number" id="count" value="1" min="1" max="99">
+                </label>
+                <button id="btn" onclick="addOrder()">注文に追加</button>
+                <!-- <p>１～９９入力してください</p> -->
+            </section>
+
+            <section>
+                <h2>注文一覧</h2>
+                <div class="wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>商品名</th>
+                                <th>単価</th>
+                                <th>数量</th>
+                                <th>小計</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>お会計</h2>
+                <p class="total">割引対象小計<span id="target"></span></p>
+                <p class="total">注文小計<span id="subtotal"></span></p>
+                <p class="total">値引き額><span id="discount"></span></p>
+                <p class="total pay">支払額><span id="payment"></span></p>
+            </section>
         </main>
+        <script>
+            let names=['フルーツ','レモンソーダ','しろくまコースター'];
+            let prices=[600,300,400];
+            let targets=[true,true,false];
+            let counts=[0,0,0];
+
+            function check(num){
+                if(Number.isInteger(num)&&num>=1&&num<=99){
+                    return true;
+                }else{
+                    return false;
+                }
+            }
+            function getSubtotal(){
+                let total=0;
+                for(let i=0;i<names.length;i++){
+                    total+=prices[i]*counts[i];
+                }
+                return total;
+            }
+            function getTargetTotal(){
+                let total=0;
+                for(let i=0;i<names.length;i++){
+                    if(targets[i]){
+                        total+=prices[i]*counts[i];
+                    }
+                }
+                return total;
+            }
+            function getDiscount(targetTotal){
+                if(targetTotal>=1500){
+                    return 200;
+                }
+                return 0;
+            }
+            function addOrder(){
+                let i=parseInt(document.getElementById('item').value);
+                let num=parseFloat(document.getElementById('count').value);
+                if(!check(num)){
+                    showMesage('数量は1～99の整数で入力してください。','error');
+                    return;
+                }
+                counts[i]+=num;
+                showMesage(names[i]+'を'+num+'個追加しました。','');
+                show();
+            }
+            function removeOne(i){
+                counts[i]--;
+                showMesage(names[i]+'を1個取り消すしました。','');
+                show();
+            }
+            function showMesage(text,type){
+                let mesage=document.getElementById('mesage');
+                mesage
+            }
+        </script>
 
 
 

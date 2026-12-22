@@ -29,8 +29,6 @@
                 margin:0 0 14px;
             }
             label{
-                display:inline-block;
-                margin-right:8px;
                 display:flex;
                 flex-direction:column;
                 gap:6px;
@@ -42,19 +40,34 @@
                 align-items:flex-start;
                 gap:8px;
             }
-            select,input,button{
+            button{
                 font-size:16px;
                 padding:8px;
                 max-width:100%;
-                border-radius:10px;
-                border:1px solid #f1c607;
+                border-radius:7px;
+                border:1px solid #000000;
             }
-            select:focus,input:focus{
+            #item{
+                font-size:16px;
+                padding:8px;
+                max-width:100%;
+                border-radius:7px;
+                border:1.5px solid #000000;
                 outline:none;
-                border:2px solid #a9782f;
             }
-            input{
+            #item.brown{
+                border-color:#a9782f;
+            }
+            #count{
                 width:70px;
+                font-size:16px;
+                padding:8px;
+                border-radius:7px;
+                border:1.5px solid #000000;
+                outline:none;
+            }
+            #count:focus{
+                border-color:#a9782f;
             }
             #btn{
                 background:#1f4b52;
@@ -87,7 +100,7 @@
             .pay{
                 font-size:21px;
                 font-weight:bold;
-                border-top:3px solid #999;
+                border-top:1.5px solid #e5dccb;
                 padding-top:10px;
             }
             .error{
@@ -105,7 +118,7 @@
                 <h2>注文する</h2>
                 <div class="row">
                 <label>商品
-                    <select id="item">
+                    <select id="item" onblur="this.classList.remove('brown')" onmousedown="this.classListremove('brown')">
                         <option value="0">フルーツワッフル（600円・割引対象）</option>
                         <option value="1">レモンソーダ（300円・割引対象）</option>
                         <option value="2">しろくまコースター（400円・割引対象外）</option>
@@ -196,7 +209,9 @@
                 counts[i]-=1;
                 showMesage(names[i]+'を1個取り消しました。','');
                 show();
-                document.getElementById('item').focus();
+                let item=document.getElementById('item');
+                item.classList.add('brown');
+                item.focus();
             }
             function showMesage(text,type){
                 let mesage=document.getElementById('message');

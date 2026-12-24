@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>挨拶</title>
+</head>
+<body>
+    <h1>挨拶</h1>
+    <script>
+        function greetings(){
+            const today=new Date()
+            const hour=today.getHours()
+            if(hour>=5&&hour<9)
+            return "おはようございます"
+        else if(hour<18)
+            return "こんにちは"
+        else
+            return "こんばんは"
+        }
+        document.write(greetings())
+    </script>
+    
+</body>
+</html>

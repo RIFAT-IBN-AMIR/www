@@ -15,10 +15,10 @@
     </ol>
     <button id="btn">国旗で表示</button>
     <script>
-        const flags=["images/flag_CHN.png","images/flag_IND.png","images/flag_USA.png","images/flag_IDN.png"]
-        const btn=document.getElementById("btn")
+        const flags=["images/flag_CHN.png","images/flag_IND.png","images/flag_USA.png","images/flag_IDN.png"];
+        const btn=document.getElementById("btn");
         btn.onclick=()=>{
-            const list=document.querySelectorAll("li")
+            const list=document.querySelectorAll("li");
             for(let i=0;i<list.length;i++){
                 list[i].innerHTML='<img src="'+flags[i]+'">'
             }

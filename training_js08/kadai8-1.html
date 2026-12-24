@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>複数の要素の取得</title>
+</head>
+<body>
+    <h1>人口の多い国ランキング</h1>
+    <ol>
+        <li>中国</li>
+        <li>インド</li>
+        <li>アメリカ</li>
+        <li>インドネシア</li>
+    </ol>
+    <button id="btn">国旗で表示</button>
+    <script>
+        const flags=["images/flag_CHN.png","images/flag_IND.png","images/flag_USA.png","images/flag_IDN.png"]
+        const btn=document.getElementById("btn")
+        btn.onclick=()=>{
+            const list=document.querySelectorAll("li")
+            for(let i=0;i<list.length;i++){
+                list[i].innerHTML='<img src="'+flags[i]+'">'
+            }
+        }
+
+    </script>
+    
+</body>
+</html>

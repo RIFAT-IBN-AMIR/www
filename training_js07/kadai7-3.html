@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>計算結果を返す</title>
+</head>
+<body>
+    <h1>計算結果</h1>
+    <script>
+        function calculateResult(op1,op2,operator){
+            let result=0;
+            switch(operator){
+                case "+":
+                    result=op1+op2
+                    break
+                case "-":
+                    result=op1-op2
+                    break
+                case "*": 
+                    result=op1*op2
+                    break
+                case "/": 
+                    result=op1/op2
+                    break
+                default: 
+                    throw new SyntaxError("演算子「+,-,*,/」の中から選んでください")
+            }
+            return result
+        }
+        document.write(calculateResult(10,5,"+")+"<br>")
+        document.write(calculateResult(10,5,"/")+"<br>")
+    </script>
+    
+</body>
+</html>

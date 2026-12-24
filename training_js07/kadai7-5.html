@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>関数</title>
+</head>
+<body>
+    <h1>関数</h1>
+    <script>
+        const sum=(a,b)>=a+b
+        const fibo=(n)>=n<2?n:fibo(n-1)+fibo(n-2)
+        const betweenOrBound=(low,high,n)=>{
+            if(n>=low&&n<=high)
+                return n
+            else if(n<low)
+                return low
+            else
+                high
+        }
+        document.write(sum(2,3)+"<br>")
+        document,write(fibo(10)+"<br>")
+        document.write(betweenOrBound(1,10,15)+"<br>")
+    </script>
+</body>
+</html>

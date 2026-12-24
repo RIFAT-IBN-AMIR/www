@@ -3,9 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
-        <title>Ask</title>
+        <title>ダイアグラム</title>
     </head>
     <body>
+        <h1>確認ダイアグラム</h1>
         <script>
             function ask(question,yes,no){
                 if(confirm(question))
@@ -14,7 +15,7 @@
                 no()
             }
             ask(
-                "次の制作をはじめてもいい？",
+                "次の操作をはじめてもいい？",
                 function(){
                     alert("移動する！")
                 },

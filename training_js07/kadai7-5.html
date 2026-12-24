@@ -8,8 +8,8 @@
 <body>
     <h1>関数</h1>
     <script>
-        const sum=(a,b)>=a+b
-        const fibo=(n)>=n<2?n:fibo(n-1)+fibo(n-2)
+        const sum=(a,b)=>a+b
+        const fibo=(n)=>n<2?n:fibo(n-1)+fibo(n-2)
         const betweenOrBound=(low,high,n)=>{
             if(n>=low&&n<=high)
                 return n
@@ -19,7 +19,7 @@
                 return high
         }
         document.write(sum(2,3)+"<br>")
-        document,write(fibo(10)+"<br>")
+        document.write(fibo(10)+"<br>")
         document.write(betweenOrBound(1,10,15)+"<br>")
     </script>
 </body>
